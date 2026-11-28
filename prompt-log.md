@@ -49,3 +49,21 @@ AI use: Claude (Anthropic) did the arithmetic and drafted the brief; I reviewed 
 **AI Use:** ChatGPT (OpenAI) assisted with market-data research, calculations, troubleshooting, and drafting the memo. I manually updated the Excel workbook and reviewed the results against the course FX Hedging Lab.
 
 **AI Use:** ChatGPT (OpenAI) generated the initial workbook and assisted with interpreting the results and preparing the audit documentation. I independently reviewed the workbook in Excel and performed the recorded checks.
+
+## 2026-11-27: Stage 5 — Independent Validation and CFO Decision Memo
+
+**What I asked:** I used ChatGPT to independently reconstruct the hedge calculations using my Stage 2 model specification and Stage 4 market-data memo. In a separate conversation, I asked the AI to calculate the hedge outcomes, identify any ambiguities, and recommend a strategy without providing my Excel workbook.
+
+**What the AI produced:** The independent AI calculated the unhedged, forward, money-market, and put-option outcomes. Its calculations agreed with my workbook for the tested exchange-rate scenarios. It recommended a forward hedge, conditional on confirming an executable quotation.
+
+**What needed additional verification:** The AI provided the long EUR call reference payoff only at the base-case exchange rate. I therefore checked the call net payoffs separately in Excel at three settlement exchange rates.
+
+**How I checked the results:** I compared the AI's calculations with my Excel sensitivity analysis and verified the forward hedge, three-step money-market hedge, and put option using the documented formulas. I also calculated call-option payoffs at −5%, 0%, and +5%. The results were −$250,880, −$250,880, and +$55,412, respectively.
+
+**What I found:** The AI reconstructed the core financial calculations correctly but also had access to the Stage 4 memo's reported outputs, so the test was not completely blind. The forward contract produced the highest proceeds across the tested scenarios. The 6.2616% covered-interest-parity discrepancy remained unresolved because the quoted forward and rate proxies were not confirmed as matched executable market prices.
+
+**What I changed:** I documented the independent AI analysis, completed the additional call-option checks, prepared a validation report, and developed a CFO decision memo recommending a 100% forward hedge subject to price verification.
+
+**What I would do differently:** I would define the source-verification requirements more precisely, distinguish indicative quotes from executable market prices, and ensure the independent AI test receives a specification that does not disclose the model's calculated results.
+
+**AI use disclosure:** ChatGPT (OpenAI) assisted with independent analysis, formula explanations, comparative validation, drafting, and GitHub documentation. I reviewed the financial outputs, checked the option payoffs in Excel, and assessed the limitations of the recommendation.
