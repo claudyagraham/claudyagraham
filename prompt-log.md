@@ -32,4 +32,20 @@ AI use: Claude (Anthropic) did the arithmetic and drafted the brief; I reviewed 
 
 **What I would do differently:** I would verify original market-data sources earlier, check currency formatting immediately, and test model recalculation before relying on any AI-generated results.
 
+## 2026-11-27: Stage 4 — FX Hedging Market Data and Population
+
+**What I asked:** I used ChatGPT to help identify market-data sources, update my existing Excel workbook with Stage 4 inputs, explain the covered-interest-parity calculation, and prepare my market-data memo.
+
+**What needed correction:** My initial foreign interest-rate input was 3.372%, which corresponded to an earlier observation. I updated it to 3.370% for the November 23 observation. I also found outdated source descriptions and notes from Stage 3.
+
+**How I checked the results:** I reviewed the updated input cells, inspected the three money-market calculation steps, confirmed that the sensitivity analysis recalculated, and compared my workbook against the course FX Hedging Lab.
+
+**What I changed:** I updated the market inputs and source descriptions, preserved the scenario's forward rate and option premiums, and documented the parity discrepancy instead of forcing a passing result.
+
+**Cross-check findings:** The Excel workbook produced $6,197,908.61 in money-market proceeds, compared with approximately $6,197,909 in the FX Hedging Lab. Both calculations agreed after rounding. The forward hedge produced $6,611,920 in both models. The $414,011 parity discrepancy remained and was reported.
+
+**What I would do differently:** I would gather the dated market observations and source information before updating Excel, verify the interest-rate conventions early, and complete the independent FX Lab comparison immediately after populating the workbook.
+
+**AI Use:** ChatGPT (OpenAI) assisted with market-data research, calculations, troubleshooting, and drafting the memo. I manually updated the Excel workbook and reviewed the results against the course FX Hedging Lab.
+
 **AI Use:** ChatGPT (OpenAI) generated the initial workbook and assisted with interpreting the results and preparing the audit documentation. I independently reviewed the workbook in Excel and performed the recorded checks.
