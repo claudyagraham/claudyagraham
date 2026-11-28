@@ -33,7 +33,69 @@ The following inputs were used in the Stage 4 workbook:
 - U.S. Treasury: https://home.treasury.gov/resource-center/data-chart-center/interest-rates
 - Bank of Finland: https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/
 
-**Retrieval timestamps and source verification:** [Record the actual date and time each original observation was retrieved and verified, including time zone. Confirm that each numerical value matches its cited historical record before submission.]
+**Retrieval timestamps and source verification:** 
+
+### Market Data Source Verification Record
+
+**Scenario:** 18 — Ship Propulsion  
+**Historical market observation date:** November 23, 2026  
+**Independent source verification date:** November 27, 2026  
+**Verification timestamp:** Approximately 10:35 PM Hawaii Standard Time (HST, UTC−10:00)  
+**Verification method:** Published historical market observations were retrieved and compared with the numerical inputs used in the Excel hedging workbook.
+
+#### 1. EUR/USD Spot Exchange Rate (`S0_in`)
+
+- **Workbook value:** 1.0939 USD/EUR
+- **Verified historical value:** 1.0939 USD/EUR
+- **Observation date:** November 23, 2026
+- **Source:** European Central Bank (ECB), Euro Foreign Exchange Reference Rates
+- **Original historical record:** https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/11/20261123.pdf
+- **Verification result:** MATCH — The workbook value agrees exactly with the ECB's published reference exchange rate.
+
+#### 2. U.S. Interest Rate (`R_USD`)
+
+- **Workbook value:** 4.570% annually
+- **Verified historical value:** 4.570% annually
+- **Observation date:** November 23, 2026
+- **Source:** U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates
+- **Series:** 1-year constant-maturity Treasury yield
+- **Original historical record:** https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve
+- **Verification result:** MATCH — The workbook value agrees exactly with the published 1-year Treasury yield.
+- **Rate selection rationale:** The one-year Treasury yield serves as a USD interest-rate proxy because the receivable settles in approximately one year. It is not necessarily the firm's executable investment rate.
+
+#### 3. Euro Interest Rate (`R_FC`)
+
+- **Workbook value:** 3.370% annually
+- **Verified historical value:** 3.370% annually
+- **Observation date:** November 23, 2026
+- **Source:** Bank of Finland, daily EURIBOR historical rates
+- **Series:** 12-month EURIBOR
+- **Original historical record:** https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates/
+- **Verification result:** MATCH — The workbook value agrees exactly with the published 12-month EURIBOR observation.
+- **Rate selection rationale:** The 12-month EURIBOR rate is used as a euro financing-rate proxy because its maturity approximately matches the receivable's settlement horizon.
+
+#### 4. Scenario-Provided Assumptions
+
+The following inputs were retained as modeling assumptions and were not represented as independently verified executable market quotations:
+
+| Input | Value | Treatment |
+|---|---:|---|
+| `F0_in` | 1.1807 USD/EUR | Scenario-indicative forward quotation |
+| `K_PUT` | 1.0939 USD/EUR | Strike equal to verified spot |
+| `K_CALL` | 1.0939 USD/EUR | Strike equal to verified spot |
+| `PREM_PUT` | 0.0245 USD/EUR | Scenario-provided put premium |
+| `PREM_CALL` | 0.0448 USD/EUR | Scenario-provided call premium |
+
+#### 5. Verification Conclusion
+
+The three historical market inputs used in the Stage 4 Excel workbook were checked against published records for November 23, 2026. The EUR/USD reference spot rate, U.S. one-year Treasury yield, and 12-month EURIBOR rate all matched the workbook values exactly.
+
+No numerical corrections were required for these three inputs.
+
+Although the historical source values were verified, the model continues to rely on non-executable market proxies and a scenario-indicative forward quotation. The covered-interest-parity discrepancy remains unresolved and must be considered when evaluating the CFO recommendation.
+
+The verified historical inputs support the accuracy of the model's data transcription but do not establish that the company could execute all hedging transactions at the modeled rates.
+
 
 The ECB rate is a published reference rate, rather than a guaranteed executable exchange quote. The interest rates are market proxies rather than actual corporate borrowing and investment rates.
 
